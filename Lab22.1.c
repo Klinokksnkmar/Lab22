@@ -133,6 +133,7 @@ int main()
 
 	while (1)
 	{
+		printf("===Меню===\n");
 		printf("1. Вычислить\n");
 		printf("2. Табулировать\n");
 		printf("3. График\n");
