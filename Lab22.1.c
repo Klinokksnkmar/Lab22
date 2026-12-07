@@ -142,11 +142,13 @@ int main()
 		scanf("%d", &choice);
 		if (choice == 5)
 			break;
-		if (choice >= 1 && choice <= 3)
+		if (choice >= 1 && choice <= 4)
 		{
 			printf("Функция (1-Y(x), 2- V(x), 3 - S(x): ");
 			scanf("%d", &func_choice);
 			TFun f = (func_choice == 1) ? func_Y : (func_choice == 2) ? func_V : func_S;
+			if (choice >= 1 && choice <= 3)
+			{
 			switch (choice)
 			{
 			case 1:
@@ -164,7 +166,9 @@ int main()
 				scanf("%lf %lf %lf", &xn, &xk, &h);
 				plot(xn, xk, f);
 				break;
-			case 4:
+			}
+			}
+				else if (choice == 4)
 			{
 				int n;
 				printf("Введите кол-во точек (n), которые нужно взять\n");
@@ -174,13 +178,13 @@ int main()
             if (n < 2)
 			{
 				printf("Минимум 2 точки :(\n");
-				break;
+				continue;
 			}
 				double* arr = (double*)malloc(n * sizeof(double));//malloc выделение памяти по массив из n чисел
 				if (arr == NULL)//проверяем результат 
 				{
 					printf("Ошибка\n");
-					break;
+					continue;
 				}
 
 				double step = (xk - xn) / (n - 1);
@@ -191,10 +195,8 @@ int main()
 				printf("Кол-во положительных значений: %d\n", c);
 
 				free(arr);//возвращаем память системе, обязательно с malloc
-				break;
 			}
 			}
 		}
-	}
 	return  0;
 }
