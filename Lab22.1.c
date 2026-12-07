@@ -118,7 +118,7 @@ void plot(double x0, double x1, TFun f)//void plot взято из пример�
 int calculate(TFun prtf, double* x, int n)//TFun prtf указатель на функцию, double *x указатель на double 
 {
 	int count = 0;
-	for (int i = 0; i < 0; i++)
+	for (int i = 0; i < n; i++)
 		if (prtf(x[i]) > 0)//x[i] берем i-ый элемент, prtf вызываем функцию по указателю в этой точке
 			count++;
 	return count;
